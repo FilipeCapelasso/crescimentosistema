@@ -4,11 +4,13 @@
 const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path');
 const RAIZ=path.join(__dirname,'..'),TIPO={html:'text/html',css:'text/css',js:'text/javascript',svg:'image/svg+xml',webp:'image/webp',woff2:'font/woff2'};
 const csp=JSON.parse(fs.readFileSync(path.join(RAIZ,'vercel.json'))).headers[0].headers.find(h=>/Content-Sec/.test(h.key)).value;
-const srv=http.createServer((q,r)=>{const f=path.join(RAIZ,path.normalize(decodeURIComponent(q.url.split('?')[0])).replace(/^\/$/,'index.html'));
+/* só serve os arquivos do site, por lista fechada */
+const ARQ=new Map([['/',path.join(RAIZ,'index.html')],['/favicon.svg',path.join(RAIZ,'favicon.svg')]]);for(const p of ['css','js','img','fontes'])for(const n of fs.readdirSync(path.join(RAIZ,p)))ARQ.set('/'+p+'/'+n,path.join(RAIZ,p,n));
+const srv=http.createServer((q,r)=>{const f=ARQ.get(q.url.split(/[?#]/)[0]);if(!f){r.writeHead(404);return r.end()}
   fs.readFile(f,(e,d)=>{if(e){r.writeHead(404);return r.end()}r.writeHead(200,{'Content-Type':TIPO[f.split('.').pop()]||'application/octet-stream','Content-Security-Policy':csp});r.end(d)})});
 let ok=0,ruins=[];const eh=(c,t)=>{c?ok++:ruins.push(t)};
 (async()=>{
-  await new Promise(r=>srv.listen(0,r));const U='http://localhost:'+srv.address().port+'/',b=await chromium.launch();
+  await new Promise(r=>srv.listen(0,'127.0.0.1',r));const U='http://localhost:'+srv.address().port+'/',b=await chromium.launch();
   const abre=async(o,hash='')=>{const c=await b.newContext(o),p=await c.newPage();p.on('pageerror',e=>ruins.push('erro na página: '+e.message));p.on('console',m=>{if(m.type()==='error')ruins.push('console: '+m.text())});
     p.on('request',q=>{if(!q.url().startsWith(U)&&!q.url().startsWith('data:'))ruins.push('pedido externo: '+q.url())});await p.goto(U+hash);p.setDefaultTimeout(9000);return p};
   const PC={viewport:{width:1366,height:768}},CEL={viewport:{width:390,height:844},isMobile:true,hasTouch:true},CALMO={reducedMotion:'reduce'};
