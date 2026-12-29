@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rota do Vendedor | Projeto Honda</title>
+<meta name="description" content="Demonstração do plano de melhoria do Projeto Honda: do clique na vitrine à venda, com IA, central de atendimento e vendedor no mesmo caminho.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#07070d">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fontes/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/fan-lado.webp" as="image">
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+<canvas id="ceu" aria-hidden="true"></canvas>
+<a class="pula" href="#rota">Ir para a rota</a>
+
+<header class="topo">
+  <a class="marca" href="#inicio"><img src="favicon.svg" alt="" width="34" height="34">Projeto Honda</a>
+  <span class="selo">Demonstração</span>
+  <nav aria-label="Página"><a href="#rota">Rota</a><a href="#plano">Plano</a></nav>
+</header>
+
+<main>
+<section class="palco" id="inicio" aria-labelledby="titulo">
+  <h1 id="titulo"><span class="so-leitor">Rota do Vendedor</span><span class="gigante" data-cabe=".345" aria-hidden="true"><span data-letras="ROTA DO"></span><span data-letras="VENDEDOR"></span></span></h1>
+  <div class="chao" aria-hidden="true"></div>
+  <div class="moto" id="moto" aria-hidden="true">
+    <i class="sombra"></i>
+    <div class="corpo"><img src="img/fan-lado.webp" alt="" width="1282" height="875"><canvas></canvas></div>
+    <i class="feixe"></i><i class="halo"></i>
+  </div>
+  <div class="chamada">
+    <p>Da vitrine à venda. Acompanhe o Rafael: ele conversa com a IA, vira um lead e chega ao vendedor com o próximo passo definido.</p>
+    <button class="b" id="comecar" type="button">Iniciar demonstração</button>
+  </div>
+</section>
+
+<section class="rota" id="rota" aria-labelledby="t-rota">
+  <div class="mapa" id="mapa">
+    <header class="mapa-topo">
+      <h2 id="t-rota">Trajeto do cliente</h2>
+      <p id="progresso" aria-live="polite"></p>
+    </header>
+    <div class="campo" id="campo">
+      <svg class="trilho" id="trilho" aria-hidden="true">
+        <defs>
+          <linearGradient id="g-feixe" x1="0" x2="1"><stop offset="0" stop-color="#eaf2ff" stop-opacity=".75"/><stop offset="1" stop-color="#eaf2ff" stop-opacity="0"/></linearGradient>
+        </defs>
+        <path class="t-pista"/><path class="t-fio"/><path class="t-luz2"/><path class="t-luz"/>
+        <g id="piloto"><g transform="scale(1.3)">
+          <path d="M20 0 L112 -34 Q124 0 112 34Z" fill="url(#g-feixe)"/>
+          <ellipse cx="0" cy="0" rx="24" ry="9" fill="#000" opacity=".5"/>
+          <rect x="-24" y="-3" width="13" height="6" rx="3" fill="#24232c"/><rect x="11" y="-2.6" width="13" height="5.2" rx="2.6" fill="#24232c"/>
+          <path d="M-20 -3.5 Q-8 -6.5 0 -6 Q9 -7.5 14 -3.5 L15 0 L14 3.5 Q9 7.5 0 6 Q-8 6.5 -20 3.5Z" fill="#d4101f"/>
+          <path d="M-19 -2.6 Q-10 -4.6 -1 -3.6 L-1 3.6 Q-10 4.6 -19 2.6Z" fill="#17161d"/>
+          <path d="M7 -12 Q12 -6 11 0 Q12 6 7 12" fill="none" stroke="#c9ccd6" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="16" cy="0" r="3" fill="#fff"/><rect x="-24.5" y="-2.2" width="3" height="4.4" rx="1" fill="#ff3b4a"/>
+        </g></g>
+      </svg>
+      <ol id="pontos"></ol>
+    </div>
+  </div>
+  <div class="painel" id="painel">
+    <button class="fecha" id="fecha" type="button" aria-label="Voltar ao mapa"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+    <div class="etapa" id="etapa"></div>
+    <div class="passos"><button class="b vz" id="ant" type="button">Anterior</button><span id="conta"></span><button class="b vz" id="prox" type="button">Próxima etapa</button></div>
+  </div>
+</section>
+
+<section class="plano" id="plano" aria-labelledby="t-plano">
+  <div class="w">
+    <h2 id="t-plano">Da demonstração à loja aberta</h2>
+    <p class="sub">A rota acima é uma proposta de melhoria e roda só no navegador. Aqui está de onde o Projeto Honda parte, o que falta construir e em que ordem.</p>
+
+    <div class="partida">
+      <div><h3>Já funciona no Projeto Honda</h3>
+        <ul>
+          <li>Vitrine de cada vendedor, com catálogo, fotos e botão de WhatsApp</li>
+          <li>Chat guiado e fichas que chegam ao painel do vendedor</li>
+          <li>Simulação de consórcio e ficha cadastral de financiamento</li>
+          <li>Painel do vendedor e painel geral do dono</li>
+        </ul></div>
+      <div class="falta"><h3>Falta construir</h3>
+        <ul>
+          <li>Número oficial da loja com fila compartilhada. Hoje cada vitrine leva direto ao WhatsApp do vendedor</li>
+          <li>IA que conversa no WhatsApp e consulta o catálogo</li>
+          <li>Distribuição do lead e tomada do atendimento</li>
+          <li>Resultado da simulação de financiamento ligado ao lead</li>
+          <li>Indicadores por origem, período e loja</li>
+        </ul></div>
+    </div>
+
+    <h3 class="t-fases">Quatro fases, uma liberando a outra</h3>
+    <ol class="fases">
+      <li class="feita"><h4>Demonstração navegável</h4>
+        <p>As oito etapas com dados fictícios, no computador e no celular.</p>
+        <dl><dt>Pronta quando</dt><dd>O caminho inteiro pode ser percorrido por toque e por teclado.</dd><dt>Depende de</dt><dd>Nada externo. É esta página.</dd></dl></li>
+      <li><h4>Central em ambiente de teste</h4>
+        <p>Fila, lead, distribuição e tomada do atendimento ligados ao catálogo, com números de teste.</p>
+        <dl><dt>Pronta quando</dt><dd>Mensagem repetida não duplica lead, dois cliques em assumir deixam um só responsável e uma loja não vê a outra.</dd><dt>Depende de</dt><dd>Regras de distribuição de cada loja.</dd></dl></li>
+      <li><h4>Número oficial, IA e simulador</h4>
+        <p>Conversa real pela API oficial do WhatsApp, IA consultando o estoque e simulação associada ao lead.</p>
+        <dl><dt>Pronta quando</dt><dd>O vendedor assume, a IA para na hora e o cliente segue na mesma conversa.</dd><dt>Depende de</dt><dd>Habilitação na Meta, modelos de mensagem aprovados, custo da IA e acesso ao simulador.</dd></dl></li>
+      <li><h4>Números dos vendedores e gestão</h4>
+        <p>Vinculação de números comerciais elegíveis e painel do gestor com origem, tempo até assumir, propostas e vendas.</p>
+        <dl><dt>Pronta quando</dt><dd>Número desconectado não perde atendimento: ele continua na central.</dd><dt>Depende de</dt><dd>Elegibilidade de cada número na Meta.</dd></dl></li>
+    </ol>
+
+    <h3>O que não muda em nenhuma fase</h3>
+    <ul class="regras">
+      <li>A IA não calcula parcela nem fala em crédito aprovado.</li>
+      <li>Quem pede uma pessoa é atendido por uma pessoa, em qualquer etapa.</li>
+      <li>Vendedor assumiu, a IA para de responder.</li>
+      <li>Toda mensagem sugerida sai como rascunho. O vendedor confirma o envio.</li>
+      <li>Senha, código de login, cartão e documento nunca são pedidos pelo chat.</li>
+      <li>Trocar de número abre outra conversa, e o cliente é avisado antes.</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer class="pe">
+  <div class="w">
+    <p class="pe-t" data-cabe=".5" aria-hidden="true"><span>BOA VENDA</span></p>
+    <button class="b" id="denovo" type="button">Percorrer a rota de novo</button>
+    <p>Clientes, vendedores, lojas, valores e indicadores desta página são fictícios. Nenhuma mensagem é enviada e nada é gravado.</p>
+  </div>
+</footer>
+
+<dialog id="vinculo" aria-labelledby="t-vinculo"></dialog>
+<div class="so-leitor" id="aviso" role="status"></div>
+<script src="js/estado.js"></script>
+<script src="js/ceu.js"></script>
+<script src="js/moto.js"></script>
+<script src="js/mapa.js"></script>
+<script src="js/etapas.js"></script>
+</body>
+</html>
