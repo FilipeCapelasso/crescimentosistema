@@ -1,6 +1,7 @@
 /* Percorre a página num navegador de verdade. Precisa do pacote playwright disponível.
    Uso: node testes/pagina.cjs            (todos os grupos, em paralelo)
-        node testes/pagina.cjs celular    (um grupo) */
+        node testes/pagina.cjs celular    (um grupo)
+        SITE=https://endereco/ node testes/pagina.cjs    (confere o site publicado) */
 const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path');
 const RAIZ=path.join(__dirname,'..'),TIPO={html:'text/html',css:'text/css',js:'text/javascript',svg:'image/svg+xml',webp:'image/webp',woff2:'font/woff2'};
 const csp=JSON.parse(fs.readFileSync(path.join(RAIZ,'vercel.json'))).headers[0].headers.find(h=>/Content-Sec/.test(h.key)).value;
@@ -10,7 +11,7 @@ const srv=http.createServer((q,r)=>{const f=ARQ.get(q.url.split(/[?#]/)[0]);if(!
   fs.readFile(f,(e,d)=>{if(e){r.writeHead(404);return r.end()}r.writeHead(200,{'Content-Type':TIPO[f.split('.').pop()]||'application/octet-stream','Content-Security-Policy':csp});r.end(d)})});
 let ok=0,ruins=[];const eh=(c,t)=>{c?ok++:ruins.push(t)};
 (async()=>{
-  await new Promise(r=>srv.listen(0,'127.0.0.1',r));const U='http://localhost:'+srv.address().port+'/',b=await chromium.launch();
+  await new Promise(r=>srv.listen(0,'127.0.0.1',r));const SITE=process.env.SITE,U=SITE||'http://localhost:'+srv.address().port+'/',b=await chromium.launch(SITE&&process.env.HTTPS_PROXY?{proxy:{server:process.env.HTTPS_PROXY}}:{});
   const abre=async(o,hash='')=>{const c=await b.newContext(o),p=await c.newPage();p.on('pageerror',e=>ruins.push('erro na página: '+e.message));p.on('console',m=>{if(m.type()==='error')ruins.push('console: '+m.text())});
     p.on('request',q=>{if(!q.url().startsWith(U)&&!q.url().startsWith('data:'))ruins.push('pedido externo: '+q.url())});await p.goto(U+hash);p.setDefaultTimeout(9000);return p};
   const PC={viewport:{width:1366,height:768}},CEL={viewport:{width:390,height:844},isMobile:true,hasTouch:true},CALMO={reducedMotion:'reduce'};

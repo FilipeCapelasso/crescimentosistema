@@ -4,6 +4,8 @@ Site de demonstração do plano de melhoria do Projeto Honda. Um cliente fictíc
 
 **É uma demonstração.** Clientes, vendedores, lojas, valores e indicadores são inventados. Nada é enviado, gravado ou consultado: a página não faz nenhum pedido para fora do próprio site.
 
+No ar em https://crescimentosistema.vercel.app. Cada envio para a `main` publica uma nova versão.
+
 ## Abrir
 
 ```bash
@@ -16,6 +18,12 @@ Depois, `http://localhost:8123`. Link direto para uma etapa: `/#etapa-3` (de 1 a
 
 ```bash
 npm test
+```
+
+Para conferir o site publicado:
+
+```bash
+SITE=https://crescimentosistema.vercel.app/ node testes/pagina.cjs
 ```
 
 São dois conjuntos: `testes/estado.test.cjs` (regras da jornada) e `testes/pagina.cjs` (navegador real; precisa do pacote `playwright`).
